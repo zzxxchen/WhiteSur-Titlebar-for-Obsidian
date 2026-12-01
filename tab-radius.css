@@ -1,4 +1,53 @@
-body {
-  --tab-radius-active: 6px 6px 0 0;
+/* Optional snippet: give the active tab the same pill shape as an inactive
+   tab on hover, instead of the browser-tab shape that merges into the content. */
+
+/* Scope the radius variables to the main content area so the sidebar's icon
+   tabs keep their original shape and background. */
+.workspace .mod-root {
+  --tab-radius: 6px;
+  --tab-radius-active: 6px;
   --tab-curve: 6px;
+}
+
+/* Center the tab strip vertically in the tab bar. The default 5px top margin
+   and -1px bottom margin leave the pill 2px below center; the total margin
+   stays 4px, so the tab height is unchanged. Drop the strip's 6px left
+   padding so the first pill sits about 6px from the left edge, matching the
+   vertical inset instead of leaving a 12px gap. */
+.workspace .mod-root .workspace-tab-header-container-inner {
+  margin-top: 3px;
+  margin-bottom: 1px;
+  padding-left: 0;
+}
+
+/* Paint only the pill-shaped inner element, never the header. The hovered
+   header normally has a blurred inset shadow that leaves a faint 1px halo
+   around the outer header box, 4px away from the pill; drop it so hover has
+   no stray shadow. */
+.workspace .mod-root .workspace-tab-header-container .workspace-tab-header.is-active,
+.workspace .mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Remove the bottom corner curves that join a tab to the content below. */
+.workspace .mod-root .workspace-tab-header-container .workspace-tab-header::before,
+.workspace .mod-root .workspace-tab-header-container .workspace-tab-header::after {
+  display: none;
+}
+
+/* Paint the pill on the inner element and give it a faint shadow. */
+.workspace .mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--tab-background-active);
+  box-shadow: 0 1px 2px var(--background-modifier-box-shadow, rgba(0, 0, 0, 0.1));
+}
+
+/* The tab before the active one no longer needs a larger corner to nest. */
+.workspace .mod-root .workspace-tab-header.is-before-active .workspace-tab-header-inner {
+  border-bottom-right-radius: var(--tab-radius);
+}
+
+/* Remove the 1px vertical divider between inactive tabs. */
+.workspace .mod-root .workspace-tab-header-inner::after {
+  display: none;
 }

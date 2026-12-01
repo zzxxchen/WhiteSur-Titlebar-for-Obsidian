@@ -28,3 +28,10 @@ In left mode the left sidebar toggle stays visible: it sits to the right of the 
 This applies to the main window and popout windows. The choice is manual: a CSS snippet cannot read the GTK `button-layout` setting. Following the system setting automatically would require a companion plugin.
 
 Without Style Settings, add the `whitesur-buttons-left` class to the `body` element with another plugin or custom CSS.
+
+# Optional: pill-shaped active tab
+
+`tab-radius.css` is an optional snippet that makes the active tab use the same rounded pill shape as an inactive tab on hover, instead of the default shape that merges into the content area. It also removes the thin vertical dividers between tabs, vertically centers the tabs in the tab bar without changing their height, and adds a faint shadow to the active tab. Only the main content tabs are affected; the sidebar's icon tabs keep their original styling.
+
+1. Copy `tab-radius.css` to your vault's `.obsidian/snippets/` folder
+2. Enable **tab-radius** in **Settings → Appearance → CSS Snippets**
