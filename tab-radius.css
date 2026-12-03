@@ -51,11 +51,11 @@
   padding-inline-end: 0;
 }
 
-/* Match the content area below, so the tab bar and the note form one
-   continuous white surface, with no divider between them. */
+/* Match the content area below, and keep a divider between the tab bar and
+   the content area so the two rows stay visually separate. */
 .workspace .mod-root .workspace-tab-header-container {
   background-color: var(--background-primary);
-  border-bottom: none;
+  border-bottom: 1px solid var(--divider-color);
 }
 
 /* The titlebar strips above the ribbon and around the traffic lights use the
@@ -213,51 +213,10 @@ body:not(.is-mobile) .mod-sidedock .view-content {
   display: none;
 }
 
-/* Move the reading-view and more-options buttons out of the view header and
-   into the tab bar, just left of the right sidebar toggle. The buttons stay
-   in their original DOM position and keep working; fixed positioning plus
-   anchor positioning only changes where they paint. */
-.mod-root .workspace-tabs {
-  anchor-scope: --whitesur-right-toggle;
-}
-
 /* The tab-list and new-tab buttons use 8px top / 6px bottom padding, which
    puts their 24px icons 1px below the tab bar's centre. Give them symmetric
    padding so every control in the row is centred on the same line. */
 .mod-root .workspace-tab-header-tab-list,
 .mod-root .workspace-tab-header-new-tab {
   padding-block: 7px;
-}
-
-/* Reserve room for those two buttons between the new-tab button and the
-   sidebar toggle, so a long tab strip cannot run underneath them. The new-tab
-   button is 24px wide, so it needs a 4px gap to keep all four icon centres
-   30px apart. */
-.mod-root .workspace-tab-header-new-tab {
-  margin-right: 64px;
-}
-
-.mod-root .sidebar-toggle-button.mod-right {
-  anchor-name: --whitesur-right-toggle;
-}
-
-/* The leaf's strict containment would clip the fixed actions before they
-   reach the tab bar. Keep style containment only for the active leaf. */
-.mod-root .workspace-leaf.mod-active {
-  contain: style !important;
-}
-
-.mod-root .workspace-leaf.mod-active .view-actions {
-  position: fixed;
-  left: auto;
-  right: calc(anchor(--whitesur-right-toggle left) + 2px);
-  top: anchor(--whitesur-right-toggle top);
-  height: 40px;
-  align-items: center;
-  gap: 2px;
-  z-index: 100;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  box-shadow: none;
 }
