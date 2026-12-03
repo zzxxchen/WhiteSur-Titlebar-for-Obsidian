@@ -20,6 +20,155 @@
   padding-left: 0;
 }
 
+/* Keep a 6px gap between the visible pills. The 4px horizontal padding on
+   each header leaves 8px between pills; 3px per side makes it 6px. */
+.workspace .mod-root .workspace-tabs .workspace-tab-header-container .workspace-tab-header {
+  padding-inline: 3px;
+}
+
+/* Move the tab-list (chevron) button from the right end of the tab bar to
+   the far left, before the tabs. The container already pads 8px, so no start
+   margin keeps the button edge 8px from the left, matching the right sidebar's
+   first pill. The 11px end margin leaves the first tab the same 8px away. */
+.workspace .mod-root .workspace-tab-header-tab-list {
+  order: -1;
+  margin-inline-start: 0;
+  margin-inline-end: 11px;
+}
+
+/* Line the view header's back button and right-side actions up with the same
+   8px edge inset as the tab bar, so the left and right groups form straight
+   columns. The default padding is 12px. */
+.workspace .mod-root .view-header {
+  padding-inline: 8px;
+}
+
+/* The right sidebar toggle's clickable icon is the visible hover pill. The
+   theme adds 8px of end padding inside the button, pushing the pill 16px from
+   the right edge. Drop it so the pill edge sits 8px from the edge and the
+   icon 6px inside it (14px from the edge), like the right sidebar's first tab. */
+.workspace .mod-root .sidebar-toggle-button {
+  padding-inline-end: 0;
+}
+
+/* Match the content area below, so the tab bar and the note form one
+   continuous white surface, with no divider between them. */
+.workspace .mod-root .workspace-tab-header-container {
+  background-color: var(--background-primary);
+  border-bottom: none;
+}
+
+/* The titlebar strips above the ribbon and around the traffic lights use the
+   theme's gray titlebar color. Turn them white when the matching sidebar is
+   collapsed so they blend with the white tab bar; keep the gray when a
+   sidebar is open so they still match its header. */
+.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary::before {
+  background-color: var(--background-primary);
+}
+
+/* Carry the ribbon's right border up through its top strip so the vertical
+   divider reaches the top of the window, and drop the strip's bottom border
+   so the sidebar toggle blends into the ribbon below. */
+.workspace-ribbon.mod-primary::before {
+  border-right: 1px solid var(--divider-color);
+  border-bottom: none;
+}
+
+/* The theme gives the ribbon 8px of top padding, which leaves the first
+   action farther from the sidebar toggle than the actions are from each
+   other. Drop it so the first icon sits right under the toggle with the same
+   visible rhythm as the rest of the column. */
+.workspace-ribbon.mod-primary {
+  padding-top: 0;
+}
+
+body:has(.workspace:not(.is-right-sidedock-open)) .titlebar-button-container.mod-right {
+  background-color: var(--background-primary) !important;
+}
+
+/* Auto-hide the action icons in the sidebar headers, like Velocity's compact
+   panels: the icon row collapses and fades out until the pointer enters the
+   header, then expands back to its natural height. This applies to both
+   sidebars and leaves other nav headers, such as embedded backlinks, alone. */
+body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 0;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  contain: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: none;
+  interpolate-size: allow-keywords;
+  transition: height 150ms ease;
+}
+
+/* A small handle in the empty header, so there is a visible hint that the
+   actions are hidden here. The 2px offset centers it in the gap above the
+   list; it fades out as the real icons expand. */
+body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 48px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--background-modifier-border);
+  transform: translate(-50%, -50%);
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+
+body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container > * {
+  opacity: 0;
+  filter: none;
+  transition: opacity 150ms ease;
+}
+
+body:not(.is-mobile) .mod-sidedock .nav-header:hover > .nav-buttons-container,
+body:not(.is-mobile) .mod-sidedock .nav-header:focus-within > .nav-buttons-container,
+body:not(.is-mobile) .mod-sidedock .nav-header:has(.has-active-menu) > .nav-buttons-container {
+  height: fit-content;
+  pointer-events: auto;
+}
+
+body:not(.is-mobile) .mod-sidedock .nav-header:hover > .nav-buttons-container > *,
+body:not(.is-mobile) .mod-sidedock .nav-header:focus-within > .nav-buttons-container > *,
+body:not(.is-mobile) .mod-sidedock .nav-header:has(.has-active-menu) > .nav-buttons-container > * {
+  opacity: 1;
+}
+
+body:not(.is-mobile) .mod-sidedock .nav-header:hover > .nav-buttons-container::before,
+body:not(.is-mobile) .mod-sidedock .nav-header:focus-within > .nav-buttons-container::before,
+body:not(.is-mobile) .mod-sidedock .nav-header:has(.has-active-menu) > .nav-buttons-container::before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container,
+  body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container::before,
+  body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container > * {
+    transition: none;
+  }
+}
+
+/* Pull the sidebar lists up so the gap above them matches the 12px inset on
+   the left and right. The collapsed header keeps 6px of vertical padding, and
+   the list drops its own 4px top padding, leaving 12px from the divider. */
+body:not(.is-mobile) .mod-sidedock .nav-header {
+  padding-block: 6px;
+}
+
+body:not(.is-mobile) .mod-sidedock .nav-files-container,
+body:not(.is-mobile) .mod-sidedock .view-content {
+  padding-top: 0;
+  overflow-anchor: none;
+}
+
 /* Paint only the pill-shaped inner element, never the header. The hovered
    header normally has a blurred inset shadow that leaves a faint 1px halo
    around the outer header box, 4px away from the pill; drop it so hover has
@@ -36,9 +185,20 @@
   display: none;
 }
 
-/* Paint the pill on the inner element and give it a faint shadow. */
+/* Paint the pills on the inner element. The colors follow WhiteSur's header
+   button states, built from alpha($header_fg, x) with $header_fg = #575757:
+   inactive sits at 0.08 (#f2f2f2), hover at 0.12 (#ebebeb) and the active
+   tab at the checked 0.16 (#e4e4e4). Only the active pill gets a shadow. */
+.workspace .mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active) .workspace-tab-header-inner {
+  background-color: rgba(87, 87, 87, 0.08);
+}
+
+.workspace .mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  background-color: rgba(87, 87, 87, 0.12);
+}
+
 .workspace .mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
-  background-color: var(--tab-background-active);
+  background-color: rgba(87, 87, 87, 0.16);
   box-shadow: 0 1px 2px var(--background-modifier-box-shadow, rgba(0, 0, 0, 0.1));
 }
 
@@ -50,4 +210,53 @@
 /* Remove the 1px vertical divider between inactive tabs. */
 .workspace .mod-root .workspace-tab-header-inner::after {
   display: none;
+}
+
+/* Move the reading-view and more-options buttons out of the view header and
+   into the tab bar, just left of the right sidebar toggle. The buttons stay
+   in their original DOM position and keep working; fixed positioning plus
+   anchor positioning only changes where they paint. */
+.mod-root .workspace-tabs {
+  anchor-scope: --whitesur-right-toggle;
+}
+
+/* The tab-list and new-tab buttons use 8px top / 6px bottom padding, which
+   puts their 24px icons 1px below the tab bar's centre. Give them symmetric
+   padding so every control in the row is centred on the same line. */
+.mod-root .workspace-tab-header-tab-list,
+.mod-root .workspace-tab-header-new-tab {
+  padding-block: 7px;
+}
+
+/* Reserve room for those two buttons between the new-tab button and the
+   sidebar toggle, so a long tab strip cannot run underneath them. The new-tab
+   button is 24px wide, so it needs a 4px gap to keep all four icon centres
+   30px apart. */
+.mod-root .workspace-tab-header-new-tab {
+  margin-right: 64px;
+}
+
+.mod-root .sidebar-toggle-button.mod-right {
+  anchor-name: --whitesur-right-toggle;
+}
+
+/* The leaf's strict containment would clip the fixed actions before they
+   reach the tab bar. Keep style containment only for the active leaf. */
+.mod-root .workspace-leaf.mod-active {
+  contain: style !important;
+}
+
+.mod-root .workspace-leaf.mod-active .view-actions {
+  position: fixed;
+  left: auto;
+  right: calc(anchor(--whitesur-right-toggle left) + 2px);
+  top: anchor(--whitesur-right-toggle top);
+  height: 40px;
+  align-items: center;
+  gap: 2px;
+  z-index: 100;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
 }

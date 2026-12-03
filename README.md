@@ -31,7 +31,9 @@ Without Style Settings, add the `whitesur-buttons-left` class to the `body` elem
 
 # Optional: pill-shaped active tab
 
-`tab-radius.css` is an optional snippet that makes the active tab use the same rounded pill shape as an inactive tab on hover, instead of the default shape that merges into the content area. It also removes the thin vertical dividers between tabs, vertically centers the tabs in the tab bar without changing their height, and adds a faint shadow to the active tab. Only the main content tabs are affected; the sidebar's icon tabs keep their original styling.
+`tab-radius.css` is an optional snippet that makes the active tab use the same rounded pill shape as an inactive tab on hover, instead of the default shape that merges into the content area. It also removes the thin vertical dividers between tabs, keeps a 6px gap between tabs, vertically centers the tabs in the tab bar without changing their height, matches the tab bar background to the content area, moves the tab-list button to the left end of the tab bar, aligns the tab bar and view header controls to an 8px edge inset, gives inactive tabs a light-gray background and the active tab WhiteSur's darker checked-button gray, adds a faint shadow to the active tab, turns the titlebar strips around the ribbon and traffic lights white when the sidebars are collapsed, auto-hides the action icons in both sidebar headers behind a small handle until you hover the header, and tucks the sidebar lists up to the same 12px inset as their sides. Only the main content tabs are affected; the sidebar's icon tabs keep their original styling.
 
 1. Copy `tab-radius.css` to your vault's `.obsidian/snippets/` folder
 2. Enable **tab-radius** in **Settings → Appearance → CSS Snippets**
+
+The same snippet also moves the reading-view and more-options buttons from the note header into the tab bar, just left of the right sidebar toggle. It uses CSS anchor positioning, so the buttons follow the toggle when the right sidebar is opened or closed.
