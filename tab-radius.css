@@ -188,7 +188,8 @@ body:not(.is-mobile) .mod-sidedock .view-content {
 /* Paint the pills on the inner element. The colors follow WhiteSur's header
    button states, built from alpha($header_fg, x) with $header_fg = #575757:
    inactive sits at 0.08 (#f2f2f2), hover at 0.12 (#ebebeb) and the active
-   tab at the checked 0.16 (#e4e4e4). Only the active pill gets a shadow. */
+   tab at the checked 0.16 (#e4e4e4). No shadow: it made the active pill look
+   larger than the inactive ones even though their boxes are identical. */
 .workspace .mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active) .workspace-tab-header-inner {
   background-color: rgba(87, 87, 87, 0.08);
 }
@@ -199,7 +200,7 @@ body:not(.is-mobile) .mod-sidedock .view-content {
 
 .workspace .mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
   background-color: rgba(87, 87, 87, 0.16);
-  box-shadow: 0 1px 2px var(--background-modifier-box-shadow, rgba(0, 0, 0, 0.1));
+  box-shadow: none;
 }
 
 /* The tab before the active one no longer needs a larger corner to nest. */
