@@ -166,10 +166,23 @@ body.whitesur-buttons-left:has(.workspace:not(.is-left-sidedock-open)) .titlebar
 }
 
 /* Pull the sidebar lists up so the gap above them matches the 12px inset on
-   the left and right. The collapsed header keeps 6px of vertical padding, and
-   the list drops its own 4px top padding, leaving 12px from the divider. */
+   the left and right. The collapsed header keeps 12px of vertical padding in
+   total, and the list drops its own 4px top padding, leaving 12px from the
+   divider. The split is 8px above and 4px below so the revealed action row
+   lines up with the ribbon's first action ("Insert template"), whose centre
+   sits 2px lower than a centred 6/6 row. */
 body:not(.is-mobile) .mod-sidedock .nav-header {
   padding-block: 6px;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content > .nav-header {
+  padding-block: 8px 4px;
+}
+
+/* Keep the collapsed hint bar at the same height as before now that the
+   container starts 2px lower. */
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content > .nav-header > .nav-buttons-container::before {
+  top: 0;
 }
 
 body:not(.is-mobile) .mod-sidedock .nav-files-container,
