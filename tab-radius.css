@@ -7,6 +7,18 @@
   --tab-radius: 6px;
   --tab-radius-active: 6px;
   --tab-curve: 6px;
+  /* WhiteSur light header-button states, built from alpha(#575757, x). */
+  --whitesur-tab-bg-inactive: rgba(87, 87, 87, 0.08);
+  --whitesur-tab-bg-hover: rgba(87, 87, 87, 0.12);
+  --whitesur-tab-bg-active: rgba(87, 87, 87, 0.16);
+}
+
+/* Dark themes use a light header foreground, so the same alphas have to be
+   mixed from the theme's text colour instead of a fixed dark grey. */
+body.theme-dark .workspace .mod-root {
+  --whitesur-tab-bg-inactive: color-mix(in srgb, var(--text-normal) 8%, transparent);
+  --whitesur-tab-bg-hover: color-mix(in srgb, var(--text-normal) 12%, transparent);
+  --whitesur-tab-bg-active: color-mix(in srgb, var(--text-normal) 16%, transparent);
 }
 
 /* Center the tab strip vertically in the tab bar. The default 5px top margin
@@ -66,86 +78,83 @@
   background-color: var(--background-primary);
 }
 
-/* Carry the ribbon's right border up through its top strip so the vertical
-   divider reaches the top of the window, and drop the strip's bottom border
-   so the sidebar toggle blends into the ribbon below. */
-.workspace-ribbon.mod-primary::before {
-  border-right: 1px solid var(--divider-color);
-  border-bottom: none;
-}
+/* Do not override the ribbon top strip's borders. Obsidian already draws a
+   horizontal divider under the strip, and the vertical ribbon/sidebar divider
+   starts below it. Keeping that default makes the top row identical with the
+   buttons on the right and in left-button mode. */
 
-/* The theme gives the ribbon 8px of top padding, which leaves the first
-   action farther from the sidebar toggle than the actions are from each
-   other. Drop it so the first icon sits right under the toggle with the same
-   visible rhythm as the rest of the column. */
-.workspace-ribbon.mod-primary {
-  padding-top: 0;
-}
-
-body:has(.workspace:not(.is-right-sidedock-open)) .titlebar-button-container.mod-right {
+/* In the default layout the buttons sit on the right, so the right sidebar's
+   state decides the strip's colour. With macOS-style buttons on the left the
+   container has moved to the left, so follow the left sidebar instead. */
+body:not(.whitesur-buttons-left):has(.workspace:not(.is-right-sidedock-open)) .titlebar-button-container.mod-right,
+body.whitesur-buttons-left:has(.workspace:not(.is-left-sidedock-open)) .titlebar-button-container.mod-right {
   background-color: var(--background-primary) !important;
 }
 
 /* Auto-hide the action icons in the sidebar headers, like Velocity's compact
    panels: the icon row collapses and fades out until the pointer enters the
    header, then expands back to its natural height. This applies to both
-   sidebars and leaves other nav headers, such as embedded backlinks, alone. */
-body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container {
-  position: relative;
-  width: 100%;
-  max-width: none;
-  height: 0;
-  padding: 0;
-  border-radius: 0;
-  background-color: transparent;
-  contain: none;
-  flex-wrap: wrap;
-  justify-content: center;
-  pointer-events: none;
-  interpolate-size: allow-keywords;
-  transition: height 150ms ease;
-}
+   sidebars and leaves other nav headers, such as embedded backlinks, alone.
+   Restrict it to devices with a hovering pointer: on touch tablets and phones
+   the row could never be revealed, so they keep the always-visible header. */
+@media (hover: hover) {
+  body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: 0;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    contain: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    pointer-events: none;
+    interpolate-size: allow-keywords;
+    transition: height 150ms ease;
+  }
 
-/* A small handle in the empty header, so there is a visible hint that the
-   actions are hidden here. The 2px offset centers it in the gap above the
-   list; it fades out as the real icons expand. */
-body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  width: 48px;
-  height: 4px;
-  border-radius: 999px;
-  background-color: var(--background-modifier-border);
-  transform: translate(-50%, -50%);
-  transition: opacity 150ms ease;
-  pointer-events: none;
-}
+  /* A small handle in the empty header, so there is a visible hint that the
+     actions are hidden here. The 2px offset centers it in the gap above the
+     list; it fades out as the real icons expand. */
+  body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 48px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--background-modifier-border);
+    transform: translate(-50%, -50%);
+    transition: opacity 150ms ease;
+    pointer-events: none;
+  }
 
-body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container > * {
-  opacity: 0;
-  filter: none;
-  transition: opacity 150ms ease;
-}
+  body:not(.is-mobile) .mod-sidedock .nav-header > .nav-buttons-container > * {
+    opacity: 0;
+    filter: none;
+    transition: opacity 150ms ease;
+  }
 
-body:not(.is-mobile) .mod-sidedock .nav-header:hover > .nav-buttons-container,
-body:not(.is-mobile) .mod-sidedock .nav-header:focus-within > .nav-buttons-container,
-body:not(.is-mobile) .mod-sidedock .nav-header:has(.has-active-menu) > .nav-buttons-container {
-  height: fit-content;
-  pointer-events: auto;
-}
+  body:not(.is-mobile) .mod-sidedock .nav-header:hover > .nav-buttons-container,
+  body:not(.is-mobile) .mod-sidedock .nav-header:focus-within > .nav-buttons-container,
+  body:not(.is-mobile) .mod-sidedock .nav-header:has(.has-active-menu) > .nav-buttons-container {
+    height: fit-content;
+    pointer-events: auto;
+  }
 
-body:not(.is-mobile) .mod-sidedock .nav-header:hover > .nav-buttons-container > *,
-body:not(.is-mobile) .mod-sidedock .nav-header:focus-within > .nav-buttons-container > *,
-body:not(.is-mobile) .mod-sidedock .nav-header:has(.has-active-menu) > .nav-buttons-container > * {
-  opacity: 1;
-}
+  body:not(.is-mobile) .mod-sidedock .nav-header:hover > .nav-buttons-container > *,
+  body:not(.is-mobile) .mod-sidedock .nav-header:focus-within > .nav-buttons-container > *,
+  body:not(.is-mobile) .mod-sidedock .nav-header:has(.has-active-menu) > .nav-buttons-container > * {
+    opacity: 1;
+  }
 
-body:not(.is-mobile) .mod-sidedock .nav-header:hover > .nav-buttons-container::before,
-body:not(.is-mobile) .mod-sidedock .nav-header:focus-within > .nav-buttons-container::before,
-body:not(.is-mobile) .mod-sidedock .nav-header:has(.has-active-menu) > .nav-buttons-container::before {
-  opacity: 0;
+  body:not(.is-mobile) .mod-sidedock .nav-header:hover > .nav-buttons-container::before,
+  body:not(.is-mobile) .mod-sidedock .nav-header:focus-within > .nav-buttons-container::before,
+  body:not(.is-mobile) .mod-sidedock .nav-header:has(.has-active-menu) > .nav-buttons-container::before {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,21 +194,22 @@ body:not(.is-mobile) .mod-sidedock .view-content {
   display: none;
 }
 
-/* Paint the pills on the inner element. The colors follow WhiteSur's header
-   button states, built from alpha($header_fg, x) with $header_fg = #575757:
-   inactive sits at 0.08 (#f2f2f2), hover at 0.12 (#ebebeb) and the active
-   tab at the checked 0.16 (#e4e4e4). No shadow: it made the active pill look
-   larger than the inactive ones even though their boxes are identical. */
+/* Paint the pills on the inner element. The colours follow WhiteSur's header
+   button states: inactive sits at 8%, hover at 12% and the active tab at the
+   checked 16%. Light themes use #575757 like WhiteSur light; dark themes mix
+   from the theme's text colour (see the variables at the top). No shadow: it
+   made the active pill look larger than the inactive ones even though their
+   boxes are identical. */
 .workspace .mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active) .workspace-tab-header-inner {
-  background-color: rgba(87, 87, 87, 0.08);
+  background-color: var(--whitesur-tab-bg-inactive);
 }
 
 .workspace .mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
-  background-color: rgba(87, 87, 87, 0.12);
+  background-color: var(--whitesur-tab-bg-hover);
 }
 
 .workspace .mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
-  background-color: rgba(87, 87, 87, 0.16);
+  background-color: var(--whitesur-tab-bg-active);
   box-shadow: none;
 }
 
