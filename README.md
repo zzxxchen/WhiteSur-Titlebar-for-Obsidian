@@ -1,4 +1,4 @@
-# obsidian-whitesur-titlebuttons
+# WhiteSur Titlebar for Obsidian
 
 A CSS snippet that replaces Obsidian's default Linux title bar buttons with [WhiteSur GTK](https://github.com/vinceliuice/WhiteSur-gtk-theme) style buttons.
 
