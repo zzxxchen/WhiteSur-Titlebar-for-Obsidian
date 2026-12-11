@@ -41,11 +41,32 @@ body.theme-dark .workspace .mod-root {
 /* Move the tab-list (chevron) button from the right end of the tab bar to
    the far left, before the tabs. The container already pads 8px, so no start
    margin keeps the button edge 8px from the left, matching the right sidebar's
-   first pill. The 11px end margin leaves the first tab the same 8px away. */
+   first pill. */
 .workspace .mod-root .workspace-tab-header-tab-list {
   order: -1;
   margin-inline-start: 0;
+  /* Equal to the button's own 8px inset: the tab strip pulls 6px towards this
+     button with its negative start margin, and each tab has 3px of horizontal
+     padding, so 11px here leaves 5px between the boxes and 8px of visible
+     space. The pill then sits 8px from the left edge and 8px from the tab. */
   margin-inline-end: 11px;
+}
+
+/* Match the view header's back/forward buttons: they use a 28px clickable
+   box (6px side padding), while the tab-list icon defaults to 24px (4px
+   padding). With the same box the tab-list centre lines up with the forward
+   arrow below, just as the sidebar toggle lines up with Back. */
+.workspace .mod-root .workspace-tab-header-tab-list > .clickable-icon {
+  padding-inline: var(--size-2-3);
+}
+
+/* With the ribbon hidden, Obsidian moves the left sidebar toggle into the tab
+   header container. The tab-list above is ordered to the front of the bar, so
+   it would otherwise jump ahead of that toggle. When the left sidebar is
+   collapsed, keep the toggle first: toggle, tab-list, then the tabs. An open
+   sidebar keeps its toggle at the right edge of its own header. */
+.workspace:not(.is-left-sidedock-open) .workspace-tab-header-container > .sidebar-toggle-button.mod-left {
+  order: -2;
 }
 
 /* Line the view header's back button and right-side actions up with the same
